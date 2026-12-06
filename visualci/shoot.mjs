@@ -4,7 +4,7 @@
 // Each page: full-page screenshots at 1440 (desktop) and 390 (phone) wide, light and dark
 // (the site follows prefers-color-scheme). Only the local build loads; animations are off,
 // Math.random and the clock are fixed, so two runs of the same commit give the same images.
-// env: WIDTHS (default 1440,390), MODES (default light,dark), HIDE (CSS selectors to hide),
+// env: WAIT_FOR ("<if this exists>|<wait for this>"), WIDTHS (default 1440,390), MODES (default light,dark), HIDE (CSS selectors to hide),
 //      BROWSERS (default chromium; e.g. chromium,webkit: each browser's shots go under <out>/<browser>/)
 import http from 'node:http';
 import fs from 'node:fs';
@@ -19,6 +19,7 @@ const pages = JSON.parse(fs.readFileSync(pagesFile, 'utf8'));
 const widths = (process.env.WIDTHS || '1440,390').split(',').map(Number);
 const modes = (process.env.MODES || 'light,dark').split(',');
 const hide = process.env.HIDE || '';
+const waitFor = process.env.WAIT_FOR || ''; // "<if this exists>|<wait up to 3 s for this>", e.g. a table of contents that marks the current heading after load
 const server = http.createServer((req, res) => handler(req, res, { public: siteDir, cleanUrls: true }));
 await new Promise(r => server.listen(0, '127.0.0.1', r));
 const origin = `http://127.0.0.1:${server.address().port}`;
@@ -45,6 +46,7 @@ for (const width of widths) for (const mode of modes) {
         await document.fonts.ready;
         for (const img of document.images) { img.loading = 'eager'; if (!img.complete) await new Promise(r => { img.onload = img.onerror = r; }); }
       });
+      if (waitFor) await page.waitForFunction(sel => !document.querySelector(sel.split('|')[0]) || document.querySelector(sel.split('|')[1]), waitFor, { timeout: 3000 }).catch(() => {});
       await page.waitForTimeout(300);
       const file = path.join(base, name, `${width}-${mode}.png`);
       fs.mkdirSync(path.dirname(file), { recursive: true });

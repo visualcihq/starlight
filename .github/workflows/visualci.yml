@@ -26,6 +26,7 @@ jobs:
         run: node visualci/shoot.mjs docs/dist visualci-out visualci/pages.json
         env:
           BROWSERS: chromium,webkit
+          WAIT_FOR: 'starlight-toc a|starlight-toc a[aria-current="true"]'
       - uses: DocSpring/visualci/clients/github-action@v0.2.33
         with:
           token: ${{ secrets.VISUALCI_TOKEN }}
