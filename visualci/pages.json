@@ -1,0 +1,19 @@
+[
+ {"name": "home", "path": "/"},
+ {"name": "getting-started", "path": "/getting-started/"},
+ {"name": "guides/authoring-content", "path": "/guides/authoring-content/"},
+ {"name": "components/asides", "path": "/components/asides/"},
+ {"name": "components/badges", "path": "/components/badges/"},
+ {"name": "components/cards", "path": "/components/cards/"},
+ {"name": "components/card-grids", "path": "/components/card-grids/"},
+ {"name": "components/code", "path": "/components/code/"},
+ {"name": "components/file-tree", "path": "/components/file-tree/"},
+ {"name": "components/link-buttons", "path": "/components/link-buttons/"},
+ {"name": "components/link-cards", "path": "/components/link-cards/"},
+ {"name": "components/steps", "path": "/components/steps/"},
+ {"name": "components/tabs", "path": "/components/tabs/"},
+ {"name": "reference/icons", "path": "/reference/icons/"},
+ {"name": "fa/home", "path": "/fa/"},
+ {"name": "fa/components/asides", "path": "/fa/components/asides/"},
+ {"name": "404", "path": "/404"}
+]
